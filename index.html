@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riaño Ortiz Ali Yair - Portafolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #0d0d0d;
+      color: #e8e8e8;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(52, 211, 153, 0.05) 0%, transparent 50%);
+      z-index: -1;
+      animation: pulse 15s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 60px;
+      background: rgba(13, 13, 13, 0.7);
+      backdrop-filter: blur(30px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+    }
+
+    .logo {
+      font-size: 1.4em;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: #10b981;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 50px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #a8a8a8;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 0.95em;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #10b981;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 60px 80px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .hero-image {
+      margin-bottom: 40px;
+    }
+
+    .hero-image img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #10b981;
+      box-shadow: 0 0 0 15px rgba(16, 185, 129, 0.1);
+      filter: grayscale(20%);
+      transition: all 0.5s;
+    }
+
+    .hero-image img:hover {
+      filter: grayscale(0%);
+      transform: scale(1.05);
+      box-shadow: 0 0 0 20px rgba(16, 185, 129, 0.15);
+    }
+
+    .hero h1 {
+      font-size: 4.5em;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -2px;
+      color: #ffffff;
+    }
+
+    .hero .highlight {
+      color: #10b981;
+    }
+
+    .hero .subtitle {
+      font-size: 1.3em;
+      color: #a8a8a8;
+      margin-bottom: 30px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .hero .email {
+      display: inline-block;
+      color: #10b981;
+      text-decoration: none;
+      font-size: 1.1em;
+      margin: 30px 0;
+      padding: 12px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .hero .email:hover {
+      border-bottom-color: #10b981;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .btn {
+      padding: 16px 40px;
+      font-size: 0.95em;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: #10b981;
+      color: #0d0d0d;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #10b981;
+      border: 2px solid #10b981;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #10b981;
+      text-decoration: none;
+      font-size: 1.2em;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: #10b981;
+      transform: translateY(-5px);
+    }
+
+    .content-section {
+      max-width: 1000px;
+      margin: 100px auto;
+      padding: 0 60px;
+    }
+
+    .section-title {
+      font-size: 2.8em;
+      font-weight: 700;
+      margin-bottom: 60px;
+      text-align: center;
+      letter-spacing: -1px;
+      color: #ffffff;
+    }
+
+    .section-title span {
+      color: #10b981;
+    }
+
+    .card {
+      background: rgba(26, 26, 26, 0.5);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 50px;
+      margin-bottom: 40px;
+      transition: all 0.3s;
+    }
+
+    .card:hover {
+      border-color: rgba(16, 185, 129, 0.2);
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      font-size: 1.5em;
+      color: #10b981;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #b8b8b8;
+      line-height: 1.8;
+      font-size: 1.05em;
+    }
+
+    .card strong {
+      color: #e8e8e8;
+    }
+
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .hobby-item {
+      position: relative;
+      height: 350px;
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .hobby-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+      filter: grayscale(50%);
+    }
+
+    .hobby-item:hover img {
+      transform: scale(1.1);
+      filter: grayscale(0%);
+    }
+
+    .hobby-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13, 13, 13, 0.95), transparent 70%);
+      opacity: 1;
+      transition: opacity 0.3s;
+    }
+
+    .hobby-item:hover::after {
+      opacity: 0.85;
+    }
+
+    .hobby-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 25px;
+      z-index: 10;
+      transform: translateY(0);
+      transition: transform 0.3s;
+    }
+
+    .hobby-title {
+      font-size: 1.3em;
+      font-weight: 700;
+      color: #10b981;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .hobby-description {
+      font-size: 0.95em;
+      color: #b8b8b8;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s;
+    }
+
+    .hobby-item:hover .hobby-description {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .rsa-section {
+      margin-top: 80px;
+    }
+
+    .info-banner {
+      background: rgba(16, 185, 129, 0.05);
+      border-left: 3px solid #10b981;
+      padding: 25px 30px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+      font-size: 1em;
+      color: #b8b8b8;
+    }
+
+    .info-banner strong {
+      color: #10b981;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .key-display {
+      background: rgba(16, 185, 129, 0.03);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 12px;
+      padding: 30px;
+      margin: 25px 0;
+    }
+
+    .key-label {
+      font-size: 0.95em;
+      font-weight: 600;
+      color: #10b981;
+      margin-bottom: 15px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .key-value {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      color: #b8b8b8;
+      word-break: break-all;
+      line-height: 1.6;
+    }
+
+    .alert {
+      padding: 20px 25px;
+      border-radius: 12px;
+      margin: 20px 0;
+      border-left: 3px solid;
+    }
+
+    .alert-warning {
+      background: rgba(251, 191, 36, 0.1);
+      border-color: #fbbf24;
+      color: #fbbf24;
+    }
+
+    .alert-info {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: #3b82f6;
+      color: #60a5fa;
+    }
+
+    .alert strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.05em;
+    }
+
+    .security-note {
+      background: rgba(239, 68, 68, 0.05);
+      border-left: 3px solid #ef4444;
+      padding: 25px 30px;
+      border-radius: 10px;
+      margin: 30px 0;
+      font-size: 1em;
+      color: #fca5a5;
+    }
+
+    .security-note strong {
+      color: #ef4444;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      color: #606060;
+      font-size: 0.9em;
+      margin-top: 120px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    @media (max-width: 968px) {
+      nav {
+        padding: 20px 30px;
+      }
+
+      .nav-links {
+        gap: 30px;
+      }
+
+      .hero {
+        padding: 100px 30px 60px;
+      }
+
+      .hero h1 {
+        font-size: 2.5em;
+      }
+
+      .content-section {
+        padding: 0 30px;
+      }
+
+      .card {
+        padding: 35px;
+      }
+
+      .hobbies-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">RIAÑO ORTIZ</div>
+    <ul class="nav-links">
+      <li><a href="#inicio">INICIO</a></li>
+      <li><a href="#hobbies">HOBBIES</a></li>
+      <li><a href="#criptografia">CRIPTOGRAFÍA</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="hero-image">
+        <img src="https://raw.githubusercontent.com/yairortizgt-hub/pagina-yair/main/imagenes/curri.JPG" alt="Riaño Ortiz Ali Yair">
+      </div>
+      
+      <h1>Riaño Ortiz <span class="highlight">Ali Yair</span></h1>
+      <p class="subtitle">Estudiante en ESCOM — Escuela Superior de Cómputo</p>
+      
+      <a href="mailto:yairortizgt@gmail.com" class="email">yairortizgt@gmail.com</a>
+      
+      <div class="cta-buttons">
+        <a href="https://raw.githubusercontent.com/yairortizgt-hub/pagina-yair/main/docs/CV_Riano_Ortiz_Ali_Yair.pdf" class="btn btn-primary" download>Descargar CV</a>
+        <a href="#criptografia" class="btn btn-secondary">Ver Llave Pública</a>
+      </div>
+
+      <div class="social-links">
+        <a href="https://github.com/yairortizgt-hub" target="_blank" class="social-link">⚙</a>
+        <a href="https://www.facebook.com/yair.ortiz.14" target="_blank" class="social-link">f</a>
+        <a href="https://linkedin.com" target="_blank" class="social-link">in</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="content-section">
+    <h2 class="section-title">Formación <span>Académica</span></h2>
+    <div class="card">
+      <h3>Ingeniería en Sistemas Computacionales</h3>
+      <p><strong>Institución:</strong> Escuela Superior de Cómputo (ESCOM) - Instituto Politécnico Nacional<br>
+      <strong>Periodo:</strong> 2021 - Actualidad</p>
+    </div>
+  </div>
+
+  <div class="content-section" id="hobbies">
+    <h2 class="section-title">Mis <span>Hobbies</span></h2>
+    <div class="card">
+      <p>En mi tiempo libre disfruto actividades que me permiten equilibrar el estudio con la creatividad y la tecnología.</p>
+    </div>
+    
+    <div class="hobbies-grid">
+      <div class="hobby-item">
+        <img src="https://raw.githubusercontent.com/yairortizgt-hub/pagina-yair/main/imagenes/Programacion.jpg" alt="Programación">
+        <div class="hobby-overlay">
+          <div class="hobby-title">Programación</div>
+          <div class="hobby-description">Me gusta programar, siento que me transporta a un mundo de posibilidades ya sea para crear algo nuevo o reinventar algo ya hecho.</div>
+        </div>
+      </div>
+      <div class="hobby-item">
+        <img src="https://raw.githubusercontent.com/yairortizgt-hub/pagina-yair/main/imagenes/videojuegos.jpg" alt="Videojuegos">
+        <div class="hobby-overlay">
+          <div class="hobby-title">Videojuegos</div>
+          <div class="hobby-description">Me gusta pasar mi tiempo libre en un juego con historia o trama que atrape al jugador.</div>
+        </div>
+      </div>
+      <div class="hobby-item">
+        <img src="https://raw.githubusercontent.com/yairortizgt-hub/pagina-yair/main/imagenes/musica.jpg" alt="Música">
+        <div class="hobby-overlay">
+          <div class="hobby-title">Música</div>
+          <div class="hobby-description">Aprecio mucho los distintos tipos de géneros musicales, y ya sea en el transporte o en la comodidad de mi casa me gusta escucharlos en paz.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2 class="section-title">Acerca de la <span>Criptografía</span></h2>
+    <div class="card">
+      <h3>Whitfield Diffie</h3>
+      <p>Whitfield Diffie es un criptógrafo estadounidense, pionero de la criptografía de clave pública. Junto con Martin Hellman, desarrolló el protocolo Diffie-Hellman en 1976, que permitió el intercambio seguro de claves sin necesidad de un canal privado. Este avance sentó las bases de la seguridad moderna en Internet y del cifrado que hoy usamos en comunicaciones seguras, como HTTPS y VPNs.</p>
+    </div>
+  </div>
+
+  <div class="content-section rsa-section" id="criptografia">
+    <h2 class="section-title">Criptografía <span>RSA</span></h2>
+    
+    <div class="info-banner">
+      <strong>¿Qué es RSA?</strong>
+      RSA es un sistema de cifrado asimétrico que utiliza dos llaves: una pública (para cifrar y verificar firmas) y una privada (para descifrar y firmar documentos). La llave pública puede compartirse libremente, mientras que la llave privada debe mantenerse en secreto absoluto.
+    </div>
+
+    <div class="card">
+      <div class="key-display">
+        <div class="key-label">Llave Pública</div>
+        <div class="key-value" id="llavePublica">-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1BsJS4FZLW9NK3Nl8k1Y
+xnjhdlOd/xAV6IjudVCIUCuMZA7Y2z1Zu5gPTWLbE5MNFTLV6m2uZL9H7+eRIP8I
+8X2KHaHW/+jfclDCSxgc0AoBR/qmTipRILfxvzJqS3/JZcmbkvYJKee9U3qGQ4zL
+CNKbKfrvJ29w5wauVXWVc11lA1p6lvo7Di0lK0AbliGjIkjs8nuUtbB3XsWm16ZT
+rUT5aivTC748qg7pdjTO004AFcrDFOagkS6qbAonUQL9zFlyzdYO7d+Gp4Bsl4cG
+EgK/uQW80MxmcgmITLwu6QkyQck3gGxdXFOs+qjy+YZyywr5gJ2UX5GXisUisPYr
++QIDAQAB
+-----END PUBLIC KEY-----</div>
+        <button class="btn btn-secondary" onclick="descargarLlavePublica()" style="margin-top: 15px;">Descargar Llave Pública</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Riaño Ortiz Ali Yair — ESCOM | Instituto Politécnico Nacional
+  </footer>
+
+  <script>
+    function descargarLlavePublica() {
+      const llavePublica = document.getElementById('llavePublica').textContent;
+      
+      const blob = new Blob([llavePublica], { type: 'text/plain' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'betito_publica.pem';
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      
+      alert('✓ Llave pública descargada exitosamente');
+    }
+  </script>
+
+</body>
+</html>
